@@ -20,14 +20,13 @@ class ItemController extends Controller
         $validated = $request->validate([
             'name' => ['required', 'string'],
             'price' => ['required', 'numeric', 'min:0'],
-            'stock' => ['required', 'integer', 'min:0'],
+            'stock' => ['integer', 'min:0'],
         ]);
 
         $item = Item::create($validated);
 
         return response()->json([
             'data' => $item,
-            ...$item->toArray(),
         ], 201);
     }
 
@@ -35,13 +34,12 @@ class ItemController extends Controller
     {
         $item = Item::find($id);
 
-        if (!$item) {
+        if (! $item) {
             return response()->json(['message' => 'Item not found'], 404);
         }
 
         return response()->json([
             'data' => $item,
-            ...$item->toArray(),
         ], 200);
     }
 
@@ -49,21 +47,20 @@ class ItemController extends Controller
     {
         $item = Item::find($id);
 
-        if (!$item) {
+        if (! $item) {
             return response()->json(['message' => 'Item not found'], 404);
         }
 
         $validated = $request->validate([
-            'name' => ['required', 'string'],
-            'price' => ['required', 'numeric', 'min:0'],
-            'stock' => ['required', 'integer', 'min:0'],
+            'name' => ['sometimes', 'required', 'string'],
+            'price' => ['sometimes', 'required', 'numeric', 'min:0'],
+            'stock' => ['sometimes', 'integer', 'min:0'],
         ]);
 
         $item->update($validated);
 
         return response()->json([
-            'data' => $item->fresh(),
-            ...$item->fresh()->toArray(),
+            'data' => $item,
         ], 200);
     }
 
@@ -71,14 +68,14 @@ class ItemController extends Controller
     {
         $item = Item::find($id);
 
-        if (!$item) {
+        if (! $item) {
             return response()->json(['message' => 'Item not found'], 404);
         }
 
         $item->delete();
 
         return response()->json([
-            'message' => 'Deleted',
+            'message' => 'Item deleted',
         ], 200);
     }
 }

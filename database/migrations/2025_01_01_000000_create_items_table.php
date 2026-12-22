@@ -12,7 +12,7 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->decimal('price', 10, 2);
-            $table->unsignedInteger('stock');
+            $table->integer('stock')->default(0);
             $table->timestamps();
         });
     }
